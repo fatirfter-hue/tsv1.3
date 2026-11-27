@@ -1,0 +1,10 @@
+numpy
+cryptography
+scipy
+torch>=2.2
+soundfile
+praat-parselmouth
+pyyaml
+librosa
+pyworld
+-e .

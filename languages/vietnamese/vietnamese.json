@@ -1,0 +1,238 @@
+{
+  "name": "vietnamese-xsampa-phones",
+  "unified_prefix": "VI_",
+  "language_initialization": "cantonese",
+  "status": "-",
+  "phonemes": {
+    "b": {
+      "source_language": "english",
+      "source_symbol": "b",
+      "category": "stop"
+    },
+    "ch": {
+      "source_language": "mandarin",
+      "source_symbol": "ts\\",
+      "category": "affricate"
+    },
+    "d": {
+      "source_language": "english",
+      "source_symbol": "d",
+      "category": "stop"
+    },
+    "g": {
+      "source_language": "english",
+      "source_symbol": "g",
+      "category": "stop"
+    },
+    "h": {
+      "source_language": "cantonese",
+      "source_symbol": "h",
+      "category": "fricative"
+    },
+    "k": {
+      "source_language": "mandarin",
+      "source_symbol": "k",
+      "category": "stop"
+    },
+    "kh": {
+      "source_language": "mandarin",
+      "source_symbol": "x",
+      "category": "fricative"
+    },
+    "l": {
+      "source_language": "mandarin",
+      "source_symbol": "l",
+      "category": "liquid"
+    },
+    "m": {
+      "source_language": "mandarin",
+      "source_symbol": "m",
+      "category": "nasal"
+    },
+    "n": {
+      "source_language": "mandarin",
+      "source_symbol": "n",
+      "category": "nasal"
+    },
+    "ng": {
+      "source_language": "cantonese",
+      "source_symbol": "N",
+      "category": "nasal"
+    },
+    "nh": {
+      "source_language": "spanish",
+      "source_symbol": "J",
+      "category": "nasal"
+    },
+    "p": {
+      "source_language": "mandarin",
+      "source_symbol": "p",
+      "category": "stop"
+    },
+    "ph": {
+      "source_language": "mandarin",
+      "source_symbol": "f",
+      "category": "fricative"
+    },
+    "s": {
+      "source_language": "mandarin",
+      "source_symbol": "s`",
+      "category": "fricative"
+    },
+    "t": {
+      "source_language": "mandarin",
+      "source_symbol": "t",
+      "category": "stop"
+    },
+    "th": {
+      "source_language": "mandarin",
+      "source_symbol": "th",
+      "category": "stop"
+    },
+    "tr": {
+      "source_language": "mandarin",
+      "source_symbol": "ts`",
+      "category": "affricate"
+    },
+    "v": {
+      "source_language": "english",
+      "source_symbol": "v",
+      "category": "fricative"
+    },
+    "w": {
+      "source_language": "mandarin",
+      "source_symbol": "w",
+      "category": "semivowel"
+    },
+    "x": {
+      "source_language": "mandarin",
+      "source_symbol": "s",
+      "category": "fricative"
+    },
+    "y": {
+      "source_language": "mandarin",
+      "source_symbol": "j",
+      "category": "semivowel"
+    },
+    "z": {
+      "source_language": "english",
+      "source_symbol": "z",
+      "category": "fricative"
+    },
+    "CH": {
+      "source_language": "cantonese",
+      "source_symbol": ":k_}",
+      "category": "coda"
+    },
+    "K": {
+      "source_language": "cantonese",
+      "source_symbol": ":k_}",
+      "category": "coda"
+    },
+    "M": {
+      "source_language": "cantonese",
+      "source_symbol": ":m",
+      "category": "coda"
+    },
+    "N": {
+      "source_language": "cantonese",
+      "source_symbol": ":n",
+      "category": "coda"
+    },
+    "NG": {
+      "source_language": "cantonese",
+      "source_symbol": ":N",
+      "category": "coda"
+    },
+    "NH": {
+      "source_language": "cantonese",
+      "source_symbol": ":N",
+      "category": "coda"
+    },
+    "P": {
+      "source_language": "cantonese",
+      "source_symbol": ":p_}",
+      "category": "coda"
+    },
+    "T": {
+      "source_language": "cantonese",
+      "source_symbol": ":t_}",
+      "category": "coda"
+    },
+    "W": {
+      "source_language": "cantonese",
+      "source_symbol": ":u",
+      "category": "coda"
+    },
+    "Y": {
+      "source_language": "cantonese",
+      "source_symbol": ":i",
+      "category": "coda"
+    },
+    "a": {
+      "source_language": "cantonese",
+      "source_symbol": "a",
+      "category": "vowel"
+    },
+    "ah": {
+      "source_language": "mandarin",
+      "source_symbol": "@",
+      "category": "vowel"
+    },
+    "e": {
+      "source_language": "cantonese",
+      "source_symbol": "e",
+      "category": "vowel"
+    },
+    "eh": {
+      "source_language": "cantonese",
+      "source_symbol": "E",
+      "category": "vowel"
+    },
+    "i": {
+      "source_language": "mandarin",
+      "source_symbol": "i",
+      "category": "vowel"
+    },
+    "o": {
+      "source_language": "cantonese",
+      "source_symbol": "o",
+      "category": "vowel"
+    },
+    "ao": {
+      "source_language": "cantonese",
+      "source_symbol": "O",
+      "category": "vowel"
+    },
+    "u": {
+      "source_language": "mandarin",
+      "source_symbol": "u",
+      "category": "vowel"
+    },
+    "eu": {
+      "source_language": "korean",
+      "source_symbol": "M",
+      "category": "vowel"
+    },
+    "ax": {
+      "source_language": "english",
+      "source_symbol": "ax",
+      "category": "vowel"
+    },
+    "cl": {
+      "source_language": "mandarin",
+      "source_symbol": "cl",
+      "share": true
+    },
+    "sil": {
+      "source_language": "mandarin",
+      "source_symbol": "sil",
+      "share": true
+    },
+    "br": {
+      "source_language": "mandarin",
+      "source_symbol": "br",
+      "share": true
+    }
+  }
+}

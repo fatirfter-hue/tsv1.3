@@ -1,0 +1,398 @@
+{
+  "name": "french-millefeuille-phones",
+  "unified_prefix": "FR_",
+  "language_initialization": "spanish",
+  "status": "-",
+  "phonemes": {
+    "ah": {
+      "source_language": "spanish",
+      "source_symbol": "a",
+      "category": "vowel"
+    },
+    "eh": {
+      "source_language": "spanish",
+      "source_symbol": "e",
+      "category": "vowel"
+    },
+    "ae": {
+      "source_language": "english",
+      "source_symbol": "eh",
+      "category": "vowel"
+    },
+    "ee": {
+      "source_language": "cantonese",
+      "source_symbol": "9",
+      "category": "vowel"
+    },
+    "oe": {
+      "source_language": "cantonese",
+      "source_symbol": "9",
+      "category": "vowel"
+    },
+    "ih": {
+      "source_language": "mandarin",
+      "source_symbol": "i",
+      "category": "vowel"
+    },
+    "oh": {
+      "source_language": "spanish",
+      "source_symbol": "o",
+      "category": "vowel"
+    },
+    "oo": {
+      "source_language": "cantonese",
+      "source_symbol": "O",
+      "category": "vowel"
+    },
+    "ou": {
+      "source_language": "spanish",
+      "source_symbol": "u",
+      "category": "vowel"
+    },
+    "uh": {
+      "source_language": "mandarin",
+      "source_symbol": "y",
+      "category": "vowel"
+    },
+    "en": {
+      "source_language": "mandarin",
+      "source_symbol": "A",
+      "category": "vowel"
+    },
+    "in": {
+      "source_language": "english",
+      "source_symbol": "eh",
+      "category": "vowel"
+    },
+    "un": {
+      "source_language": "cantonese",
+      "source_symbol": "9",
+      "category": "vowel"
+    },
+    "on": {
+      "source_language": "cantonese",
+      "source_symbol": "O",
+      "category": "vowel"
+    },
+    "b": {
+      "source_language": "spanish",
+      "source_symbol": "b",
+      "category": "stop"
+    },
+    "d": {
+      "source_language": "spanish",
+      "source_symbol": "d",
+      "category": "stop"
+    },
+    "f": {
+      "source_language": "spanish",
+      "source_symbol": "f",
+      "category": "fricative"
+    },
+    "g": {
+      "source_language": "spanish",
+      "source_symbol": "g",
+      "category": "stop"
+    },
+    "k": {
+      "source_language": "spanish",
+      "source_symbol": "k",
+      "category": "stop"
+    },
+    "l": {
+      "source_language": "spanish",
+      "source_symbol": "l",
+      "category": "liquid"
+    },
+    "m": {
+      "source_language": "spanish",
+      "source_symbol": "m",
+      "category": "nasal"
+    },
+    "n": {
+      "source_language": "spanish",
+      "source_symbol": "n",
+      "category": "nasal"
+    },
+    "p": {
+      "source_language": "spanish",
+      "source_symbol": "p",
+      "category": "stop"
+    },
+    "r": {
+      "source_language": "mandarin",
+      "source_symbol": "x",
+      "category": "liquid"
+    },
+    "s": {
+      "source_language": "spanish",
+      "source_symbol": "s",
+      "category": "fricative"
+    },
+    "sh": {
+      "source_language": "english",
+      "source_symbol": "sh",
+      "category": "fricative"
+    },
+    "t": {
+      "source_language": "spanish",
+      "source_symbol": "t",
+      "category": "stop"
+    },
+    "v": {
+      "source_language": "english",
+      "source_symbol": "v",
+      "category": "fricative"
+    },
+    "z": {
+      "source_language": "english",
+      "source_symbol": "z",
+      "category": "fricative"
+    },
+    "j": {
+      "source_language": "english",
+      "source_symbol": "zh",
+      "category": "fricative"
+    },
+    "y": {
+      "source_language": "mandarin",
+      "source_symbol": "j",
+      "category": "semivowel"
+    },
+    "w": {
+      "source_language": "spanish",
+      "source_symbol": "U",
+      "category": "semivowel"
+    },
+    "uy": {
+      "source_language": "mandarin",
+      "source_symbol": "y",
+      "category": "semivowel"
+    },
+    "ng": {
+      "source_language": "english",
+      "source_symbol": "ng",
+      "category": "nasal"
+    },
+    "rr": {
+      "source_language": "spanish",
+      "source_symbol": "rr",
+      "category": "liquid"
+    },
+    "rx": {
+      "source_language": "spanish",
+      "source_symbol": "rr",
+      "category": "liquid"
+    },
+    "ax": {
+      "source_language": "english",
+      "source_symbol": "ax",
+      "category": "vowel"
+    },
+    "ay": {
+      "source_language": "english",
+      "source_symbol": "ay",
+      "category": "vowel"
+    },
+    "ey": {
+      "source_language": "english",
+      "source_symbol": "ey",
+      "category": "vowel"
+    },
+    "ow": {
+      "source_language": "english",
+      "source_symbol": "ow",
+      "category": "vowel"
+    },
+    "aa": {
+      "source_language": "english",
+      "source_symbol": "aa",
+      "category": "vowel"
+    },
+    "ae1": {
+      "source_language": "english",
+      "source_symbol": "ae",
+      "category": "vowel"
+    },
+    "ah1": {
+      "source_language": "english",
+      "source_symbol": "ah",
+      "category": "vowel"
+    },
+    "ao": {
+      "source_language": "english",
+      "source_symbol": "ao",
+      "category": "vowel"
+    },
+    "eh1": {
+      "source_language": "english",
+      "source_symbol": "er",
+      "category": "vowel"
+    },
+    "er": {
+      "source_language": "english",
+      "source_symbol": "er",
+      "category": "vowel"
+    },
+    "ih1": {
+      "source_language": "english",
+      "source_symbol": "ih",
+      "category": "vowel"
+    },
+    "iy": {
+      "source_language": "english",
+      "source_symbol": "iy",
+      "category": "vowel"
+    },
+    "oy": {
+      "source_language": "english",
+      "source_symbol": "oy",
+      "category": "vowel"
+    },
+    "uh1": {
+      "source_language": "english",
+      "source_symbol": "uh",
+      "category": "vowel"
+    },
+    "uw": {
+      "source_language": "english",
+      "source_symbol": "uw",
+      "category": "vowel"
+    },
+    "aw": {
+      "source_language": "english",
+      "source_symbol": "aw",
+      "category": "vowel"
+    },
+    "tr": {
+      "source_language": "english",
+      "source_symbol": "tr",
+      "category": "affricate"
+    },
+    "tx": {
+      "source_language": "spanish",
+      "source_symbol": "t",
+      "category": "stop"
+    },
+    "dh": {
+      "source_language": "english",
+      "source_symbol": "dh",
+      "category": "fricative"
+    },
+    "dr": {
+      "source_language": "english",
+      "source_symbol": "dr",
+      "category": "affricate"
+    },
+    "h": {
+      "source_language": "english",
+      "source_symbol": "hh",
+      "category": "fricative"
+    },
+    "th": {
+      "source_language": "english",
+      "source_symbol": "th",
+      "category": "fricative"
+    },
+    "ch": {
+      "source_language": "english",
+      "source_symbol": "ch",
+      "category": "affricate"
+    },
+    "rh": {
+      "source_language": "english",
+      "source_symbol": "r",
+      "category": "liquid"
+    },
+    "dx": {
+      "source_language": "english",
+      "source_symbol": "dx",
+      "category": "stop"
+    },
+    "jh": {
+      "source_language": "english",
+      "source_symbol": "jh",
+      "category": "affricate"
+    },
+    "a": {
+      "source_language": "japanese",
+      "source_symbol": "a",
+      "category": "vowel"
+    },
+    "i": {
+      "source_language": "japanese",
+      "source_symbol": "i",
+      "category": "vowel"
+    },
+    "e": {
+      "source_language": "japanese",
+      "source_symbol": "e",
+      "category": "vowel"
+    },
+    "o": {
+      "source_language": "japanese",
+      "source_symbol": "o",
+      "category": "vowel"
+    },
+    "u": {
+      "source_language": "japanese",
+      "source_symbol": "u",
+      "category": "vowel"
+    },
+    "nn": {
+      "source_language": "japanese",
+      "source_symbol": "N",
+      "category": "vowel"
+    },
+    "dz": {
+      "source_language": "japanese",
+      "source_symbol": "z",
+      "category": "affricate"
+    },
+    "ts": {
+      "source_language": "japanese",
+      "source_symbol": "ts",
+      "category": "affricate"
+    },
+    "q": {
+      "source_language": "mandarin",
+      "source_symbol": "cl",
+      "category": "stop"
+    },
+    "vf": {
+      "source_language": "english",
+      "source_symbol": "ax",
+      "category": "liquid"
+    },
+    "cl": {
+      "source_language": "mandarin",
+      "source_symbol": "cl",
+      "category": "stop"
+    },
+    "axh": {
+      "source_language": "english",
+      "source_symbol": "hh",
+      "category": "liquid"
+    },
+    "ctrash": {
+      "source_language": "spanish",
+      "source_symbol": "t",
+      "category": "stop"
+    },
+    "vtrash": {
+      "source_language": "mandarin",
+      "source_symbol": "a",
+      "category": "vowel"
+    },
+    "sil": {
+      "source_language": "mandarin",
+      "source_symbol": "sil",
+      "share": true
+    },
+    "br": {
+      "source_language": "mandarin",
+      "source_symbol": "br",
+      "share": true
+    }
+  }
+}

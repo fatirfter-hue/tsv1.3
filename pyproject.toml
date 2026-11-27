@@ -1,0 +1,36 @@
+[project]
+name = "opensv-train"
+version = "1.3.0"
+description = "Finetune Synthesizer V voice models."
+requires-python = ">=3.10"
+dependencies = [
+    "numpy",
+    "cryptography",
+    "scipy",
+    "torch>=2.2",
+    "soundfile",
+    "praat-parselmouth",
+    "pyyaml",
+    "librosa",
+    "pyworld",
+]
+
+[project.scripts]
+trainsv = "opensv_train.__main__:main"
+
+[project.optional-dependencies]
+test = ["pytest"]
+flat = ["frida==16.7.19"]
+
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["opensv_train"]
+
+[tool.setuptools.package-data]
+opensv_train = ["webui.html", "flat_native.js"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

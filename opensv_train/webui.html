@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrainSV</title>
+<style>
+:root {
+  --bg: #f6f6f4; --panel: #ffffff; --text: #1d1d1b; --muted: #6b6b66; --line: #deddd8;
+  --accent: #3a6df0; --accent-text: #ffffff; --bad: #c4362c; --good: #2e8b57; --log: #111214; --log-text: #d8d8d2;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #151618; --panel: #1e1f22; --text: #e6e6e1; --muted: #9a9a94; --line: #34353a; --accent: #6d93ff; --accent-text: #0d0e10; --log: #0c0d0e; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 system-ui, sans-serif; }
+header { padding: 14px 20px; border-bottom: 1px solid var(--line); display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+header h1 { font-size: 18px; margin: 0; }
+header .cwd { color: var(--muted); font-family: ui-monospace, monospace; font-size: 12px; }
+main { display: grid; grid-template-columns: minmax(320px, 520px) 1fr; gap: 16px; padding: 16px 20px; }
+@media (max-width: 900px) { main { grid-template-columns: 1fr; padding: 12px 16px; } }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+nav button { border: 1px solid var(--line); background: var(--panel); color: var(--text); padding: 5px 10px; border-radius: 6px; cursor: pointer; }
+nav button.active { background: var(--accent); color: var(--accent-text); border-color: var(--accent); }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; min-width: 0; }
+.help { color: var(--muted); margin: 0 0 12px; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-weight: 600; font-family: ui-monospace, monospace; font-size: 12.5px; }
+.field label .req { color: var(--bad); }
+.field small { display: block; color: var(--muted); margin-top: 2px; }
+.field input[type=text], .field select, .field textarea { width: 100%; padding: 6px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--bg); color: var(--text); font: 13px ui-monospace, monospace; }
+.field textarea { min-height: 52px; resize: vertical; }
+.field.flag label { display: flex; gap: 8px; align-items: center; }
+details.optional summary { cursor: pointer; color: var(--muted); margin: 6px 0 10px; }
+.actions { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.actions button { padding: 7px 14px; border-radius: 6px; border: 1px solid var(--accent); background: var(--accent); color: var(--accent-text); cursor: pointer; font-weight: 600; }
+.actions button.secondary { background: transparent; color: var(--text); border-color: var(--line); font-weight: 400; }
+pre.preview { white-space: pre-wrap; word-break: break-all; font-size: 12px; color: var(--muted); margin: 10px 0 0; }
+.jobs { display: flex; flex-direction: column; gap: 6px; margin-bottom: 10px; max-height: 180px; overflow: auto; }
+.job { display: flex; gap: 8px; align-items: center; padding: 6px 8px; border: 1px solid var(--line); border-radius: 6px; cursor: pointer; font-size: 12.5px; }
+.job.selected { border-color: var(--accent); }
+.job .cmd { flex: 1; font-family: ui-monospace, monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.status { font-size: 11.5px; padding: 1px 7px; border-radius: 10px; border: 1px solid var(--line); white-space: nowrap; }
+.status.running { color: var(--accent); border-color: var(--accent); }
+.status.done { color: var(--good); border-color: var(--good); }
+.status.failed { color: var(--bad); border-color: var(--bad); }
+.log { background: var(--log); color: var(--log-text); font: 12px/1.4 ui-monospace, monospace; padding: 10px; border-radius: 6px; height: 60vh; overflow: auto; white-space: pre-wrap; word-break: break-all; }
+.log-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; gap: 8px; }
+.log-head button { padding: 4px 10px; border-radius: 5px; border: 1px solid var(--bad); color: var(--bad); background: transparent; cursor: pointer; }
+.empty { color: var(--muted); }
+</style>
+</head>
+<body>
+<header><h1>TrainSV</h1><span class="cwd" id="cwd"></span></header>
+<main>
+  <div>
+    <nav id="tabs"></nav>
+    <section id="form"></section>
+  </div>
+  <section>
+    <div class="jobs" id="jobs"><span class="empty">No jobs yet.</span></div>
+    <div class="log-head"><strong id="log-title">Output</strong><button id="stop" hidden>Stop</button></div>
+    <div class="log" id="log"></div>
+  </section>
+</main>
+<datalist id="paths"></datalist>
+<script>
+const state = { commands: [], current: null, job: null, next: 0 };
+const $ = (id) => document.getElementById(id);
+const stored = (() => { try { return JSON.parse(localStorage.getItem("trainsv-forms") || "{}"); } catch { return {}; } })();
+const remember = () => { try { localStorage.setItem("trainsv-forms", JSON.stringify(stored)); } catch {} };
+
+function el(tag, attributes = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [key, value] of Object.entries(attributes)) {
+    if (key.startsWith("on")) node.addEventListener(key.slice(2), value); else if (value !== undefined && value !== null) node.setAttribute(key, value);
+  }
+  for (const child of children) node.append(child);
+  return node;
+}
+
+const looksLikePath = (option) => /voice|data|output|out|corpus|labs|wavs|run|config|map|dict|library|history|report|level_reference|profile|background/.test(option.dest);
+
+function field(command, option) {
+  const saved = (stored[command.name] || {})[option.dest];
+  const id = `${command.name}-${option.dest}`;
+  const label = el("label", { for: id }, option.flag, option.required ? el("span", { class: "req" }, " *") : "");
+  let input;
+  if (option.kind === "flag") {
+    input = el("input", { type: "checkbox", id });
+    input.checked = saved ?? false;
+    label.prepend(input);
+    return el("div", { class: "field flag" }, label, el("small", {}, option.help));
+  }
+  if (option.kind === "choice") {
+    input = el("select", { id }, el("option", { value: "" }, option.default != null ? `(default ${option.default})` : "—"), ...option.choices.map((choice) => el("option", { value: choice }, choice)));
+    input.value = saved ?? "";
+  } else if (option.kind === "list") {
+    input = el("textarea", { id, placeholder: "one per line" });
+    input.value = (saved || []).join("\n");
+  } else {
+    input = el("input", { type: "text", id, placeholder: option.default != null ? `default ${option.default}` : "" });
+    input.value = saved ?? "";
+    if (looksLikePath(option)) { input.setAttribute("list", "paths"); input.addEventListener("input", () => suggest(input.value)); input.addEventListener("focus", () => suggest(input.value)); }
+  }
+  input.addEventListener("input", () => { collect(command); preview(command); });
+  input.addEventListener("change", () => { collect(command); preview(command); });
+  return el("div", { class: "field" }, label, input, el("small", {}, option.help));
+}
+
+let suggestTimer;
+function suggest(value) {
+  clearTimeout(suggestTimer);
+  suggestTimer = setTimeout(async () => {
+    const entries = await (await fetch(`/api/complete?path=${encodeURIComponent(value)}`)).json();
+    $("paths").replaceChildren(...entries.map((entry) => el("option", { value: entry })));
+  }, 120);
+}
+
+function collect(command) {
+  const values = {};
+  for (const option of command.options) {
+    const input = $(`${command.name}-${option.dest}`);
+    if (!input) continue;
+    if (option.kind === "flag") values[option.dest] = input.checked;
+    else if (option.kind === "list") values[option.dest] = input.value.split("\n").map((line) => line.trim()).filter(Boolean);
+    else values[option.dest] = input.value.trim();
+  }
+  stored[command.name] = values;
+  remember();
+  return values;
+}
+
+function argv(command, values) {
+  const parts = ["trainsv", command.name];
+  for (const option of command.options) {
+    const value = values[option.dest];
+    if (option.kind === "flag") { if (value) parts.push(option.flag); }
+    else if (option.kind === "list") {
+      if (!value || !value.length) continue;
+      if (["voice", "config"].includes(option.dest)) value.forEach((item) => parts.push(option.flag, item)); else parts.push(option.flag, ...value);
+    } else if (value) parts.push(option.flag, value);
+  }
+  return parts.map((part) => /[\s"'\\]/.test(part) ? JSON.stringify(part) : part).join(" ");
+}
+
+function preview(command) {
+  $("preview").textContent = argv(command, stored[command.name] || {});
+}
+
+function show(name) {
+  const command = state.commands.find((entry) => entry.name === name);
+  state.current = command;
+  try { localStorage.setItem("trainsv-tab", name); } catch {}
+  for (const button of $("tabs").children) button.classList.toggle("active", button.textContent === name);
+  const required = command.options.filter((option) => option.required);
+  const optional = command.options.filter((option) => !option.required);
+  $("form").replaceChildren(
+    el("p", { class: "help" }, command.help),
+    ...required.map((option) => field(command, option)),
+    el("details", { class: "optional", open: required.length ? undefined : "" }, el("summary", {}, `${optional.length} more options`), ...optional.map((option) => field(command, option))),
+    el("div", { class: "actions" },
+      el("button", { onclick: () => run(command) }, `Run ${command.name}`),
+      el("button", { class: "secondary", onclick: () => { stored[command.name] = {}; remember(); show(name); } }, "Clear")),
+    el("pre", { class: "preview", id: "preview" }),
+  );
+  preview(command);
+}
+
+async function run(command) {
+  const values = collect(command);
+  const missing = command.options.filter((option) => option.required && !values[option.dest]);
+  if (missing.length && !(values.config || []).length) { alert(`Missing ${missing.map((option) => option.flag).join(", ")}`); return; }
+  const response = await fetch("/api/run", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ command: command.name, values }) });
+  const job = await response.json();
+  select(job.id);
+  refreshJobs();
+}
+
+function select(id) {
+  state.job = id;
+  state.next = 0;
+  $("log").textContent = "";
+  refreshJobs();
+}
+
+const statusClass = (status) => status.startsWith("failed") ? "failed" : status;
+
+async function refreshJobs() {
+  const jobs = await (await fetch("/api/jobs")).json();
+  if (!jobs.length) return;
+  $("jobs").replaceChildren(...jobs.map((job) => el("div", { class: `job${job.id === state.job ? " selected" : ""}`, onclick: () => select(job.id) },
+    el("span", { class: `status ${statusClass(job.status)}` }, job.status), el("span", { class: "cmd", title: job.command }, job.command))));
+}
+
+async function poll() {
+  if (state.job != null) {
+    const log = $("log");
+    const pinned = log.scrollTop + log.clientHeight >= log.scrollHeight - 8;
+    const job = await (await fetch(`/api/jobs/${state.job}?since=${state.next}`)).json();
+    if (job.lines.length) log.append(job.lines.join("\n") + "\n");
+    state.next = job.next;
+    $("log-title").textContent = `#${job.id} ${job.status}`;
+    $("stop").hidden = job.status !== "running";
+    if (pinned) log.scrollTop = log.scrollHeight;
+    if (job.status !== "running") refreshJobs();
+  }
+  setTimeout(poll, 700);
+}
+
+$("stop").addEventListener("click", async () => { await fetch(`/api/jobs/${state.job}/stop`, { method: "POST" }); refreshJobs(); });
+
+(async () => {
+  const data = await (await fetch("/api/commands")).json();
+  state.commands = data.commands;
+  $("cwd").textContent = `relative paths resolve against ${data.cwd}`;
+  $("tabs").replaceChildren(...data.commands.map((command) => el("button", { onclick: () => show(command.name), title: command.help }, command.name)));
+  let tab = null;
+  try { tab = localStorage.getItem("trainsv-tab"); } catch {}
+  show(data.commands.some((command) => command.name === tab) ? tab : data.commands[0].name);
+  refreshJobs();
+  poll();
+})();
+</script>
+</body>
+</html>
